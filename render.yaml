@@ -1,0 +1,17 @@
+# Render One-Click Blueprint for AYO Remote Signaling Server & Technician Web Dashboard
+# Resulting Production URL: https://ayo-remote-server.onrender.com
+# Production WebSocket URL: wss://ayo-remote-server.onrender.com
+services:
+  - type: web
+    name: ayo-remote-server
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"

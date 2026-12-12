@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYO Remote — لوحة تحكم الدعم الفني</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-elevated: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at top right, #13223a 0%, var(--bg-primary) 55%);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-height: 100vh;
+    }
+
+    /* ================= Top Connection Header ================= */
+    .topbar {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .connect-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+      max-width: 720px;
+    }
+
+    .id-input-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0 12px;
+      height: 42px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .id-input-group:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .id-input-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    #sessionIdInput {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      width: 148px;
+      direction: ltr;
+      text-align: center;
+    }
+
+    #sessionIdInput::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tech-name-input {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      height: 42px;
+      padding: 0 12px;
+      font-size: 13px;
+      width: 150px;
+      outline: none;
+    }
+
+    .tech-name-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #273549;
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    /* Status Pill */
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-pill.ready .status-dot { background: var(--accent); }
+    .status-pill.waiting {
+      background: var(--warning-bg);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+    .status-pill.waiting .status-dot {
+      background: var(--warning);
+      animation: pulse 1.2s infinite;
+    }
+    .status-pill.connected {
+      background: var(--success-bg);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+    .status-pill.connected .status-dot {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+    .status-pill.disconnected {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .status-pill.disconnected .status-dot { background: var(--danger); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+
+    /* ================= Collapsible Network/TURN Panel ================= */
+    .settings-drawer {
+      display: none;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .settings-drawer.open {
+      display: block;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 36px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 0 10px;
+      font-size: 13px;
+      direction: ltr;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .settings-hint {
+      max-width: 1200px;
+      margin: 8px auto 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ================= Main Workspace ================= */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      padding: 16px 20px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Screen Stage */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 12px;
+    }
+
+    .viewport-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 380px;
+      background: #050810;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      touch-action: none;
+    }
+
+    .viewport-wrapper:focus {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    #remoteVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: crosshair;
+      background: #000;
+    }
+
+    #feedbackCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .empty-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.85), rgba(5, 8, 16, 0.96));
+      z-index: 6;
+      gap: 14px;
+    }
+
+    .empty-overlay.hidden {
+      display: none;
+    }
+
+    .empty-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+
+    .empty-overlay h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .empty-overlay p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.65;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      display: none;
+    }
+
+    .empty-overlay.loading .spinner {
+      display: block;
+    }
+
+    .empty-overlay.loading .empty-icon {
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .telemetry-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 8;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      direction: ltr;
+    }
+
+    .telemetry-hud.visible {
+      display: inline-flex;
+    }
+
+    .telemetry-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    /* Quick Control Toolbar */
+    .control-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #243449;
+    }
+
+    .tool-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* ================= Side Panel (Keyboard + Info + Logs) ================= */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-key { color: var(--text-secondary); }
+    .info-val { font-weight: 600; color: var(--text-primary); text-align: left; }
+
+    .text-injector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .text-injector textarea {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .text-injector textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .injector-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 6px;
+    }
+
+    .hint-list {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding-right: 16px;
+    }
+
+    .log-card {
+      flex: 1;
+      min-height: 170px;
+    }
+
+    .log-box {
+      flex: 1;
+      min-height: 130px;
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .log-line { margin-bottom: 3px; word-break: break-word; }
+    .log-time { color: var(--text-muted); margin-right: 6px; }
+    .log-info { color: #cbd5e1; }
+    .log-ok { color: #86efac; }
+    .log-warn { color: #fcd34d; }
+    .log-err { color: #fca5a5; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .app-shell { max-height: none; }
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .viewport-wrapper {
+        min-height: 460px;
+        height: 62vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP CONNECTION BAR ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AYO</div>
+        <div>
+          <div class="brand-title">AYO Remote</div>
+          <div class="brand-subtitle">لوحة تحكم الدعم الفني المباشر</div>
+        </div>
+      </div>
+
+      <div class="connect-bar">
+        <div class="id-input-group">
+          <span class="id-input-label">معرّف العميل</span>
+          <input
+            id="sessionIdInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="11"
+            placeholder="123-456-789"
+            autocomplete="off"
+            aria-label="رقم معرّف العميل المكون من 9 أرقام"
+          />
+        </div>
+
+        <input
+          id="techNameInput"
+          class="tech-name-input"
+          type="text"
+          maxlength="40"
+          placeholder="اسم الفني (اختياري)"
+          value="الدعم الفني AYO"
+        />
+
+        <button id="connectBtn" class="btn btn-primary" type="button">
+          <span>طلب الاتصال</span>
+        </button>
+      </div>
+
+      <div class="status-group">
+        <div id="statusPill" class="status-pill disconnected">
+          <span class="status-dot"></span>
+          <span id="statusText">جاري الاتصال بالخادم...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="workspace">
+      <!-- Screen Viewer & Controls Column -->
+      <section class="stage-column">
+        <div id="viewportWrapper" class="viewport-wrapper" tabindex="0" title="انقر هنا للتحكم والكتابة بلوحة المفاتيح">
+          <video id="remoteVideo" autoplay playsinline muted></video>
+          <canvas id="feedbackCanvas"></canvas>
+
+          <div id="telemetryHud" class="telemetry-hud">
+            <span id="hudRes">--×--</span>
+            <span id="hudFps">-- fps</span>
+            <span id="hudBitrate">-- kbps</span>
+            <span id="hudRtt">-- ms</span>
+            <span id="hudPath" class="telemetry-badge">ICE</span>
+          </div>
+
+          <div id="emptyOverlay" class="empty-overlay">
+            <div class="empty-icon">📱</div>
+            <div class="spinner"></div>
+            <h2 id="overlayTitle">جاهز للاتصال بهاتف العميل</h2>
+            <p id="overlayDesc">
+              اطلب من العميل فتح تطبيق <strong>AYO Remote</strong> وتزويدك برقم المعرّف المكوّن من 9 أرقام، ثم أدخله في الأعلى واضغط على <strong>طلب الاتصال</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick System Control Toolbar -->
+        <div class="control-toolbar">
+          <div class="nav-actions">
+            <button class="tool-btn" data-global="BACK" disabled title="زر الرجوع (Escape)">
+              ◀ رجوع
+            </button>
+            <button class="tool-btn" data-global="HOME" disabled title="الشاشة الرئيسية">
+              ⌂ الرئيسية
+            </button>
+            <button class="tool-btn" data-global="RECENTS" disabled title="التطبيقات الأخيرة">
+              ▢ الأخيرة
+            </button>
+            <button class="tool-btn" data-global="NOTIFICATIONS" disabled title="لوحة الإشعارات">
+              🔔 الإشعارات
+            </button>
+            <button class="tool-btn" data-global="LOCK_SCREEN" disabled title="قفل الشاشة (Android 9+)">
+              🔒 قفل الشاشة
+            </button>
+            <button id="fullscreenBtn" class="tool-btn" type="button" title="ملء الشاشة">
+              ⛶ ملء الشاشة
+            </button>
+          </div>
+
+          <button id="endSessionBtn" class="btn btn-danger btn-sm" type="button" disabled>
+            ■ إنهاء الجلسة
+          </button>
+        </div>
+      </section>
+
+      <!-- Side Control & Telemetry Column -->
+      <aside class="side-panel">
+        <!-- Connected Device Info -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>معلومات جهاز العميل</span>
+            <span id="dcBadge" style="font-size:11px; color:var(--text-muted);">قناة الأوامر: مغلقة</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-key">معرّف الجلسة</span>
+              <span id="infoSessionId" class="info-val" style="direction:ltr; font-family:monospace;">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">طراز الجهاز</span>
+              <span id="infoModel" class="info-val">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">إصدار أندرويد</span>
+              <span id="infoAndroid" class="info-val">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">خدمة التحكم (Accessibility)</span>
+              <span id="infoAccessibility" class="info-val">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Text / Keyboard Injector -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>إدخال النصوص ولوحة المفاتيح</span>
+          </div>
+          <div class="text-injector">
+            <textarea
+              id="quickTextInput"
+              placeholder="اكتب هنا نصاً بالعربية أو الفرنسية أو الإنجليزية لإرساله مباشرة إلى حقل الكتابة النشط في الهاتف..."
+              disabled
+            ></textarea>
+            <div class="injector-actions">
+              <button id="sendTextBtn" class="btn btn-primary btn-sm" type="button" disabled>إرسال النص</button>
+              <button id="sendBackspaceBtn" class="btn btn-ghost btn-sm" type="button" disabled title="مسح حرف (Backspace)">⌫</button>
+              <button id="sendEnterBtn" class="btn btn-ghost btn-sm" type="button" disabled title="إدخال (Enter)">↵</button>
+            </div>
+          </div>
+          <ul class="hint-list">
+            <li><strong>النقر:</strong> ضغطة سريعة (&lt;250ms) = <code>tap</code></li>
+            <li><strong>الضغط المطول:</strong> ثبات (&ge;250ms) = <code>long_press</code></li>
+            <li><strong>السحب والتمرير:</strong> اسحب بالفأرة أو استخدم عجلة الفأرة.</li>
+            <li><strong>الكتابة المباشرة:</strong> انقر على الشاشة ثم اكتب مباشرة من لوحة المفاتيح.</li>
+          </ul>
+        </div>
+
+        <!-- Live Event Log -->
+        <div class="panel-card log-card">
+          <div class="panel-title">
+            <span>سجل الاتصال والأحداث</span>
+            <button id="clearLogBtn" class="btn btn-ghost btn-sm" style="height:26px; padding:0 8px; font-size:11px;" type="button">مسح</button>
+          </div>
+          <div id="logBox" class="log-box"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ======================================================================
+      // DOM Elements
+      // ======================================================================
+      const sessionIdInput   = document.getElementById('sessionIdInput');
+      const techNameInput    = document.getElementById('techNameInput');
+      const connectBtn       = document.getElementById('connectBtn');
+
+      const statusPill       = document.getElementById('statusPill');
+      const statusText       = document.getElementById('statusText');
+
+      const viewportWrapper  = document.getElementById('viewportWrapper');
+      const remoteVideo      = document.getElementById('remoteVideo');
+      const feedbackCanvas   = document.getElementById('feedbackCanvas');
+      const feedbackCtx      = feedbackCanvas.getContext('2d');
+      const emptyOverlay     = document.getElementById('emptyOverlay');
+      const overlayTitle     = document.getElementById('overlayTitle');
+      const overlayDesc      = document.getElementById('overlayDesc');
+
+      const telemetryHud     = document.getElementById('telemetryHud');
+      const hudRes           = document.getElementById('hudRes');
+      const hudFps           = document.getElementById('hudFps');
+      const hudBitrate       = document.getElementById('hudBitrate');
+      const hudRtt           = document.getElementById('hudRtt');
+      const hudPath          = document.getElementById('hudPath');
+
+      const globalButtons    = Array.from(document.querySelectorAll('[data-global]'));
+      const fullscreenBtn    = document.getElementById('fullscreenBtn');
+      const endSessionBtn    = document.getElementById('endSessionBtn');
+
+      const dcBadge          = document.getElementById('dcBadge');
+      const infoSessionId    = document.getElementById('infoSessionId');
+      const infoModel        = document.getElementById('infoModel');
+      const infoAndroid      = document.getElementById('infoAndroid');
+      const infoAccessibility= document.getElementById('infoAccessibility');
+
+      const quickTextInput   = document.getElementById('quickTextInput');
+      const sendTextBtn      = document.getElementById('sendTextBtn');
+      const sendBackspaceBtn = document.getElementById('sendBackspaceBtn');
+      const sendEnterBtn     = document.getElementById('sendEnterBtn');
+
+      const logBox           = document.getElementById('logBox');
+      const clearLogBtn      = document.getElementById('clearLogBtn');
+      const toastEl          = document.getElementById('toast');
+
+      // ======================================================================
+      // Application State
+      // ======================================================================
+      const DEFAULT_ICE_SERVERS = [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' },
+        { urls: 'stun:openrelay.metered.ca:80' },
+        {
+          urls: 'turn:openrelay.metered.ca:80',
+          username: 'openrelayproject',
+          credential: 'openrelayproject'
+        },
+        {
+          urls: 'turn:openrelay.metered.ca:443',
+          username: 'openrelayproject',
+          credential: 'openrelayproject'
+        },
+        {
+          urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+          username: 'openrelayproject',
+          credential: 'openrelayproject'
+        }
+      ];
+
+      let ws = null;
+      let wsReconnectTimer = null;
+      let wsPingTimer = null;
+      let serverIceServers = [...DEFAULT_ICE_SERVERS];
+
+      let sessionState = 'IDLE'; // IDLE | WAITING_CONSENT | NEGOTIATING | CONNECTED
+      let activeSessionId = null;
+
+      let pc = null;
+      let controlChannel = null;
+      let remoteDescSet = false;
+      let pendingRemoteIce = [];
+
+      let statsTimer = null;
+      let prevBytesReceived = 0;
+      let prevStatsTimestamp = 0;
+
+      // Pointer & Wheel State
+      let pointerState = null;
+      let lastWheelSentAt = 0;
+
+      // Feedback Ripple Animations
+      const visualEffects = [];
+      let rafId = null;
+
+      // ======================================================================
+      // Logging & UI Helpers
+      // ======================================================================
+      function appendLog(msg, level = 'info') {
+        const now = new Date();
+        const ts = now.toTimeString().split(' ')[0];
+        const row = document.createElement('div');
+        row.className = `log-line log-${level}`;
+        row.innerHTML = `<span class="log-time">[${ts}]</span>${escapeHtml(msg)}`;
+        logBox.appendChild(row);
+        while (logBox.children.length > 150) {
+          logBox.removeChild(logBox.firstChild);
+        }
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+      }
+
+      function setStatus(variant, text) {
+        statusPill.className = `status-pill ${variant}`;
+        statusText.textContent = text;
+      }
+
+      function setOverlay(visible, { loading = false, title = '', desc = '' } = {}) {
+        emptyOverlay.classList.toggle('hidden', !visible);
+        emptyOverlay.classList.toggle('loading', loading);
+        if (title) overlayTitle.textContent = title;
+        if (desc) overlayDesc.innerHTML = desc;
+      }
+
+      function formatDigitsToId(raw) {
+        const digits = String(raw || '').replace(/\D/g, '').slice(0, 9);
+        if (digits.length <= 3) return digits;
+        if (digits.length <= 6) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+        return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+      }
+
+      function updateControlsAvailability() {
+        const isWsOpen = ws && ws.readyState === WebSocket.OPEN;
+        const dcOpen = controlChannel && controlChannel.readyState === 'open';
+        const isActive = sessionState === 'CONNECTED' || sessionState === 'NEGOTIATING';
+
+        if (sessionState === 'WAITING_CONSENT') {
+          connectBtn.textContent = 'إلغاء الطلب';
+          connectBtn.className = 'btn btn-danger';
+          connectBtn.disabled = !isWsOpen;
+          sessionIdInput.disabled = true;
+        } else if (isActive) {
+          connectBtn.textContent = 'متصل';
+          connectBtn.className = 'btn btn-ghost';
+          connectBtn.disabled = true;
+          sessionIdInput.disabled = true;
+        } else {
+          connectBtn.textContent = 'طلب الاتصال';
+          connectBtn.className = 'btn btn-primary';
+          connectBtn.disabled = !isWsOpen;
+          sessionIdInput.disabled = false;
+        }
+
+        endSessionBtn.disabled = !(isActive || sessionState === 'WAITING_CONSENT');
+        globalButtons.forEach((b) => { b.disabled = !dcOpen; });
+        quickTextInput.disabled = !dcOpen;
+        sendTextBtn.disabled = !dcOpen;
+        sendBackspaceBtn.disabled = !dcOpen;
+        sendEnterBtn.disabled = !dcOpen;
+
+        dcBadge.textContent = dcOpen ? 'قناة الأوامر: متصلة ✓' : 'قناة الأوامر: مغلقة';
+        dcBadge.style.color = dcOpen ? '#86efac' : '#64748b';
+      }
+
+      function updateDeviceInfo(sessionId, deviceInfo) {
+        infoSessionId.textContent = sessionId ? formatDigitsToId(sessionId) : '—';
+        if (!deviceInfo) {
+          infoModel.textContent = '—';
+          infoAndroid.textContent = '—';
+          infoAccessibility.textContent = '—';
+          return;
+        }
+        const mfr = deviceInfo.manufacturer ? `${deviceInfo.manufacturer} ` : '';
+        infoModel.textContent = `${mfr}${deviceInfo.model || 'Android'}`.trim();
+        infoAndroid.textContent = deviceInfo.androidVersion
+          ? `Android ${deviceInfo.androidVersion}${deviceInfo.sdkInt ? ` (API ${deviceInfo.sdkInt})` : ''}`
+          : '—';
+        infoAccessibility.textContent = deviceInfo.accessibilityEnabled
+          ? 'مفعّلة ✓ (تحكم كامل)'
+          : 'غير مفعّلة ⚠ (عرض فقط)';
+        infoAccessibility.style.color = deviceInfo.accessibilityEnabled ? '#86efac' : '#fcd34d';
+      }
+
+      // ======================================================================
+      // ICE / TURN Configuration (Automatic Zero-Config STUN + OpenRelay TURN)
+      // ======================================================================
+      function getEffectiveIceServers(overrideList = null) {
+        return Array.isArray(overrideList) && overrideList.length > 0
+          ? [...overrideList]
+          : [...serverIceServers];
+      }
+
+      async function fetchServerIceConfig() {
+        try {
+          const resp = await fetch('/api/ice-config');
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (Array.isArray(data.iceServers) && data.iceServers.length > 0) {
+            serverIceServers = data.iceServers;
+            appendLog(`Loaded ${serverIceServers.length} global STUN/TURN entries automatically.`, 'ok');
+          }
+        } catch (err) {
+          appendLog(`Using built-in Google STUN + OpenRelay TURN (${err.message}).`, 'info');
+        }
+      }
+
+      // ======================================================================
+      // WebSocket Signaling Connection (with Auto-Reconnect & Heartbeat)
+      // ======================================================================
+      function getWebSocketUrl() {
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        return `${proto}//${window.location.host}`;
+      }
+
+      function connectWebSocket() {
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+          return;
+        }
+        const url = getWebSocketUrl();
+        appendLog(`Connecting to signaling server: ${url}`, 'info');
+        setStatus('waiting', 'جاري الاتصال بالخادم...');
+
+        ws = new WebSocket(url);
+
+        ws.onopen = () => {
+          appendLog('Signaling WebSocket connected.', 'ok');
+          if (sessionState === 'IDLE') {
+            setStatus('ready', 'متصل بالخادم — جاهز');
+          }
+          updateControlsAvailability();
+
+          clearInterval(wsPingTimer);
+          wsPingTimer = setInterval(() => {
+            sendSignaling({ type: 'PING' });
+          }, 20_000);
+        };
+
+        ws.onmessage = (event) => {
+          let msg;
+          try {
+            msg = JSON.parse(event.data);
+          } catch {
+            return;
+          }
+          handleSignalingMessage(msg);
+        };
+
+        ws.onclose = () => {
+          clearInterval(wsPingTimer);
+          appendLog('Signaling WebSocket closed. Reconnecting in 3s...', 'warn');
+          if (sessionState !== 'IDLE') {
+            teardownWebRtc();
+            sessionState = 'IDLE';
+            activeSessionId = null;
+            updateDeviceInfo(null, null);
+            setOverlay(true, {
+              loading: false,
+              title: 'انقطع الاتصال بالخادم',
+              desc: 'جاري محاولة إعادة الاتصال تلقائياً بخادم الإشارات...'
+            });
+          }
+          setStatus('disconnected', 'منقطع عن الخادم');
+          updateControlsAvailability();
+
+          clearTimeout(wsReconnectTimer);
+          wsReconnectTimer = setTimeout(connectWebSocket, 3000);
+        };
+
+        ws.onerror = () => {
+          appendLog('Signaling WebSocket encountered an error.', 'err');
+        };
+      }
+
+      function sendSignaling(payload) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+        ws.send(JSON.stringify(payload));
+        return true;
+      }
+
+      // ======================================================================
+      // Signaling Message Handlers
+      // ======================================================================
+      async function handleSignalingMessage(msg) {
+        switch (msg.type) {
+          case 'PONG':
+            return;
+
+          case 'WAITING_FOR_CONSENT':
+            sessionState = 'WAITING_CONSENT';
+            activeSessionId = msg.sessionId;
+            updateDeviceInfo(msg.sessionId, msg.deviceInfo);
+            setStatus('waiting', 'في انتظار موافقة العميل...');
+            setOverlay(true, {
+              loading: true,
+              title: `في انتظار موافقة العميل (${msg.formattedSessionId})`,
+              desc: `ظهرت نافذة طلب الدعم على هاتف العميل. يرجى الانتظار حتى يضغط العميل على <strong>[موافقة وبدء التحكم]</strong> (المهلة ${msg.timeoutSeconds || 60} ثانية).`
+            });
+            appendLog(`Control request sent to ${msg.formattedSessionId}. Waiting for user consent...`, 'info');
+            updateControlsAvailability();
+            break;
+
+          case 'CONSENT_GRANTED':
+            sessionState = 'NEGOTIATING';
+            updateDeviceInfo(msg.sessionId, msg.deviceInfo);
+            if (Array.isArray(msg.iceServers) && msg.iceServers.length > 0) {
+              serverIceServers = msg.iceServers;
+            }
+            setStatus('waiting', 'وافق العميل — جاري بدء البث...');
+            setOverlay(true, {
+              loading: true,
+              title: 'وافق العميل! جاري إنشاء الاتصال المرئي...',
+              desc: 'يتم الآن تفاوض WebRTC وتشفير قناة البث والتحكم...'
+            });
+            appendLog('Client GRANTED consent. Awaiting WebRTC SDP Offer...', 'ok');
+            preparePeerConnection();
+            updateControlsAvailability();
+            break;
+
+          case 'CONSENT_DENIED':
+            sessionState = 'IDLE';
+            activeSessionId = null;
+            teardownWebRtc();
+            updateDeviceInfo(null, null);
+            setStatus('disconnected', 'تم رفض الطلب');
+            setOverlay(true, {
+              loading: false,
+              title: 'تم رفض طلب الاتصال',
+              desc: escapeHtml(msg.message || 'رفض العميل طلب التحكم في الهاتف.')
+            });
+            showToast(msg.message || 'رفض العميل طلب الاتصال.');
+            appendLog(`Consent denied: ${msg.reason || 'REJECTED'}`, 'warn');
+            updateControlsAvailability();
+            break;
+
+          case 'CONSENT_TIMEOUT':
+            sessionState = 'IDLE';
+            activeSessionId = null;
+            teardownWebRtc();
+            updateDeviceInfo(null, null);
+            setStatus('disconnected', 'انتهت مهلة الموافقة');
+            setOverlay(true, {
+              loading: false,
+              title: 'انتهت مهلة انتظار الموافقة',
+              desc: 'لم يستجب العميل لطلب الدعم الفني خلال المهلة المحددة. يمكنك المحاولة مرة أخرى.'
+            });
+            appendLog('Consent request timed out.', 'warn');
+            updateControlsAvailability();
+            break;
+
+          case 'OFFER':
+            appendLog('Received WebRTC SDP Offer from Android client.', 'info');
+            await handleIncomingOffer(msg.sdp);
+            break;
+
+          case 'ICE_CANDIDATE':
+            await handleIncomingIceCandidate(msg.candidate);
+            break;
+
+          case 'SESSION_ENDED_BY_USER':
+            appendLog('Session terminated immediately by client Kill-Switch.', 'warn');
+            handleRemoteDisconnect('قام العميل بإنهاء الجلسة من الزر العائم على هاتفه.');
+            break;
+
+          case 'DISCONNECT':
+            appendLog(`Session disconnected (${msg.reason || 'DISCONNECT'}).`, 'warn');
+            handleRemoteDisconnect(msg.message || 'تم إنهاء الجلسة.');
+            break;
+
+          case 'ERROR':
+            appendLog(`Server error [${msg.code}]: ${msg.message}`, 'err');
+            showToast(msg.message || 'حدث خطأ أثناء الاتصال.');
+            if (sessionState === 'WAITING_CONSENT') {
+              sessionState = 'IDLE';
+              activeSessionId = null;
+              setStatus('ready', 'متصل بالخادم — جاهز');
+              setOverlay(true, {
+                loading: false,
+                title: 'تعذّر إتمام الطلب',
+                desc: escapeHtml(msg.message || 'حدث خطأ غير متوقع.')
+              });
+              updateControlsAvailability();
+            }
+            break;
+        }
+      }
+
+      function handleRemoteDisconnect(message) {
+        teardownWebRtc();
+        sessionState = 'IDLE';
+        activeSessionId = null;
+        updateDeviceInfo(null, null);
+        setStatus('ready', 'منقطع — جاهز لجلسة جديدة');
+        setOverlay(true, {
+          loading: false,
+          title: 'انتهت جلسة الدعم الفني',
+          desc: escapeHtml(message)
+        });
+        showToast(message);
+        updateControlsAvailability();
+      }
+
+      // ======================================================================
+      // WebRTC PeerConnection & DataChannel Setup
+      // ======================================================================
+      function preparePeerConnection() {
+        teardownWebRtc();
+
+        const iceServers = getEffectiveIceServers();
+        appendLog(`Initializing RTCPeerConnection with ${iceServers.length} ICE entries.`, 'info');
+
+        pc = new RTCPeerConnection({
+          iceServers,
+          iceCandidatePoolSize: 4
+        });
+
+        remoteDescSet = false;
+        pendingRemoteIce = [];
+
+        pc.onicecandidate = (event) => {
+          if (event.candidate) {
+            sendSignaling({
+              type: 'ICE_CANDIDATE',
+              candidate: {
+                sdpMid: event.candidate.sdpMid,
+                sdpMLineIndex: event.candidate.sdpMLineIndex,
+                candidate: event.candidate.candidate
+              }
+            });
+          }
+        };
+
+        pc.ontrack = (event) => {
+          appendLog(`Received remote track: ${event.track.kind}`, 'ok');
+          if (event.streams && event.streams[0]) {
+            remoteVideo.srcObject = event.streams[0];
+          } else {
+            const stream = new MediaStream([event.track]);
+            remoteVideo.srcObject = stream;
+          }
+          remoteVideo.play().catch((err) => {
+            appendLog(`Autoplay notice: ${err.message}`, 'warn');
+          });
+        };
+
+        pc.ondatachannel = (event) => {
+          const ch = event.channel;
+          appendLog(`DataChannel received: "${ch.label}"`, 'ok');
+          bindControlChannel(ch);
+        };
+
+        pc.oniceconnectionstatechange = () => {
+          if (!pc) return;
+          const st = pc.iceConnectionState;
+          appendLog(`ICE connection state: ${st}`, st === 'connected' || st === 'completed' ? 'ok' : 'info');
+
+          if (st === 'connected' || st === 'completed') {
+            sessionState = 'CONNECTED';
+            setStatus('connected', 'متصل — التحكم نشط');
+            setOverlay(false);
+            telemetryHud.classList.add('visible');
+            startStatsLoop();
+            updateControlsAvailability();
+            viewportWrapper.focus();
+          } else if (st === 'failed') {
+            appendLog('ICE failed! Check NAT/Firewall or configure a TURN server in settings.', 'err');
+            showToast('فشل اتصال الشبكة (NAT/CGNAT). يُرجى إعداد خادم TURN.');
+          } else if (st === 'disconnected') {
+            setStatus('waiting', 'الشبكة ضعيفة — جاري الاستعادة...');
+          }
+        };
+
+        pc.onconnectionstatechange = () => {
+          if (!pc) return;
+          appendLog(`PeerConnection state: ${pc.connectionState}`, 'info');
+        };
+      }
+
+      function bindControlChannel(channel) {
+        controlChannel = channel;
+        controlChannel.onopen = () => {
+          appendLog('Control DataChannel OPEN — Remote touch & keyboard ready!', 'ok');
+          updateControlsAvailability();
+        };
+        controlChannel.onclose = () => {
+          appendLog('Control DataChannel CLOSED.', 'warn');
+          updateControlsAvailability();
+        };
+        controlChannel.onerror = (err) => {
+          appendLog(`Control DataChannel error: ${err?.message || 'unknown'}`, 'err');
+        };
+        controlChannel.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.type === 'STATUS_UPDATE' && typeof data.accessibilityEnabled === 'boolean') {
+              infoAccessibility.textContent = data.accessibilityEnabled
+                ? 'مفعّلة ✓ (تحكم كامل)'
+                : 'غير مفعّلة ⚠ (عرض فقط)';
+              infoAccessibility.style.color = data.accessibilityEnabled ? '#86efac' : '#fcd34d';
+            }
+          } catch {
+            // Ignore non-JSON status messages
+          }
+        };
+        updateControlsAvailability();
+      }
+
+      async function handleIncomingOffer(sdpString) {
+        try {
+          if (!pc) preparePeerConnection();
+
+          await pc.setRemoteDescription(new RTCSessionDescription({
+            type: 'offer',
+            sdp: sdpString
+          }));
+          remoteDescSet = true;
+
+          // Flush any early ICE candidates queued before remote description
+          for (const cand of pendingRemoteIce) {
+            await addIceCandidateSafe(cand);
+          }
+          pendingRemoteIce = [];
+
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+
+          sendSignaling({
+            type: 'ANSWER',
+            sdp: answer.sdp
+          });
+          appendLog('Sent WebRTC SDP Answer to Android client.', 'ok');
+        } catch (err) {
+          appendLog(`Failed processing SDP Offer: ${err.message}`, 'err');
+          showToast('حدث خطأ في تفاوض WebRTC.');
+        }
+      }
+
+      async function handleIncomingIceCandidate(candidateObj) {
+        if (!candidateObj || !candidateObj.candidate) return;
+        if (!pc || !remoteDescSet) {
+          pendingRemoteIce.push(candidateObj);
+          return;
+        }
+        await addIceCandidateSafe(candidateObj);
+      }
+
+      async function addIceCandidateSafe(candidateObj) {
+        try {
+          await pc.addIceCandidate(new RTCIceCandidate({
+            sdpMid: candidateObj.sdpMid,
+            sdpMLineIndex: candidateObj.sdpMLineIndex,
+            candidate: candidateObj.candidate
+          }));
+        } catch (err) {
+          appendLog(`Skipped ICE candidate: ${err.message}`, 'warn');
+        }
+      }
+
+      function teardownWebRtc() {
+        stopStatsLoop();
+        telemetryHud.classList.remove('visible');
+        remoteDescSet = false;
+        pendingRemoteIce = [];
+
+        if (controlChannel) {
+          try { controlChannel.close(); } catch {}
+          controlChannel = null;
+        }
+        if (pc) {
+          try {
+            pc.ontrack = null;
+            pc.ondatachannel = null;
+            pc.onicecandidate = null;
+            pc.oniceconnectionstatechange = null;
+            pc.onconnectionstatechange = null;
+            pc.close();
+          } catch {}
+          pc = null;
+        }
+        if (remoteVideo.srcObject) {
+          try {
+            remoteVideo.srcObject.getTracks().forEach((t) => t.stop());
+          } catch {}
+          remoteVideo.srcObject = null;
+        }
+        updateControlsAvailability();
+      }
+
+      // ======================================================================
+      // WebRTC Telemetry Stats Loop (Resolution / FPS / Bitrate / RTT / Path)
+      // ======================================================================
+      function startStatsLoop() {
+        stopStatsLoop();
+        prevBytesReceived = 0;
+        prevStatsTimestamp = 0;
+
+        statsTimer = setInterval(async () => {
+          if (!pc) return;
+          try {
+            const stats = await pc.getStats();
+            let fps = null;
+            let bitrateKbps = null;
+            let rttMs = null;
+            let localCandId = null;
+            let candidateTypes = new Map();
+
+            stats.forEach((report) => {
+              if (report.type === 'inbound-rtp' && report.kind === 'video') {
+                if (typeof report.framesPerSecond === 'number') {
+                  fps = Math.round(report.framesPerSecond);
+                }
+                if (typeof report.bytesReceived === 'number' && typeof report.timestamp === 'number') {
+                  if (prevStatsTimestamp > 0 && report.timestamp > prevStatsTimestamp) {
+                    const dtSec = (report.timestamp - prevStatsTimestamp) / 1000;
+                    const dBytes = report.bytesReceived - prevBytesReceived;
+                    bitrateKbps = Math.max(0, Math.round((dBytes * 8) / dtSec / 1000));
+                  }
+                  prevBytesReceived = report.bytesReceived;
+                  prevStatsTimestamp = report.timestamp;
+                }
+              } else if (report.type === 'candidate-pair' && report.state === 'succeeded' && report.nominated) {
+                if (typeof report.currentRoundTripTime === 'number') {
+                  rttMs = Math.round(report.currentRoundTripTime * 1000);
+                }
+                localCandId = report.localCandidateId;
+              } else if (report.type === 'local-candidate') {
+                candidateTypes.set(report.id, report.candidateType);
+              }
+            });
+
+            if (remoteVideo.videoWidth && remoteVideo.videoHeight) {
+              hudRes.textContent = `${remoteVideo.videoWidth}×${remoteVideo.videoHeight}`;
+            }
+            if (fps !== null) hudFps.textContent = `${fps} fps`;
+            if (bitrateKbps !== null) hudBitrate.textContent = `${bitrateKbps} kbps`;
+            if (rttMs !== null) hudRtt.textContent = `${rttMs} ms`;
+            if (localCandId && candidateTypes.has(localCandId)) {
+              const cType = candidateTypes.get(localCandId);
+              hudPath.textContent = cType === 'relay' ? 'TURN' : (cType === 'srflx' ? 'STUN' : cType.toUpperCase());
+            }
+          } catch {
+            // Ignore transient getStats error during teardown
+          }
+        }, 1200);
+      }
+
+      function stopStatsLoop() {
+        clearInterval(statsTimer);
+        statsTimer = null;
+      }
+
+      // ======================================================================
+      // Control DataChannel Sender
+      // ======================================================================
+      function sendControlCommand(cmd) {
+        if (!controlChannel || controlChannel.readyState !== 'open') {
+          return false;
+        }
+        try {
+          controlChannel.send(JSON.stringify(cmd));
+          return true;
+        } catch (err) {
+          appendLog(`Failed to send control command: ${err.message}`, 'err');
+          return false;
+        }
+      }
+
+      // ======================================================================
+      // Precision Input Capture Engine (Letterbox-Aware Normalized Coords)
+      // ======================================================================
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      /**
+       * Computes the exact rendered video bounds inside the <video> element,
+       * accounting for black letterbox/pillarbox margins created by object-fit: contain.
+       */
+      function getRenderedVideoRect() {
+        const rect = remoteVideo.getBoundingClientRect();
+        const vw = remoteVideo.videoWidth;
+        const vh = remoteVideo.videoHeight;
+        if (!vw || !vh || !rect.width || !rect.height) return null;
+
+        const videoRatio = vw / vh;
+        const elemRatio = rect.width / rect.height;
+
+        let renderW, renderH, offsetX, offsetY;
+        if (elemRatio > videoRatio) {
+          // Pillarboxed (black bars on left & right)
+          renderH = rect.height;
+          renderW = renderH * videoRatio;
+          offsetX = (rect.width - renderW) / 2;
+          offsetY = 0;
+        } else {
+          // Letterboxed (black bars on top & bottom)
+          renderW = rect.width;
+          renderH = renderW / videoRatio;
+          offsetX = 0;
+          offsetY = (rect.height - renderH) / 2;
+        }
+
+        return {
+          left: rect.left + offsetX,
+          top: rect.top + offsetY,
+          width: renderW,
+          height: renderH
+        };
+      }
+
+      function clientToNormalized(clientX, clientY, allowClamp = false) {
+        const vRect = getRenderedVideoRect();
+        if (!vRect) return null;
+
+        const rawX = (clientX - vRect.left) / vRect.width;
+        const rawY = (clientY - vRect.top) / vRect.height;
+
+        if (!allowClamp && (rawX < 0 || rawX > 1 || rawY < 0 || rawY > 1)) {
+          return null; // Clicked on black margin outside actual phone screen
+        }
+
+        return {
+          x: Number(clamp01(rawX).toFixed(4)),
+          y: Number(clamp01(rawY).toFixed(4))
+        };
+      }
+
+      // Pointer Down -> Tap / Long Press / Swipe Detection
+      remoteVideo.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (!controlChannel || controlChannel.readyState !== 'open') return;
+
+        viewportWrapper.focus();
+        const norm = clientToNormalized(e.clientX, e.clientY, false);
+        if (!norm) return;
+
+        e.preventDefault();
+        remoteVideo.setPointerCapture(e.pointerId);
+
+        pointerState = {
+          pointerId: e.pointerId,
+          startTime: performance.now(),
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          currClientX: e.clientX,
+          currClientY: e.clientY,
+          startNorm: norm
+        };
+      });
+
+      remoteVideo.addEventListener('pointermove', (e) => {
+        if (!pointerState || pointerState.pointerId !== e.pointerId) return;
+        pointerState.currClientX = e.clientX;
+        pointerState.currClientY = e.clientY;
+        renderDragPreview();
+      });
+
+      function finalizePointerGesture(e) {
+        if (!pointerState || pointerState.pointerId !== e.pointerId) return;
+        const state = pointerState;
+        pointerState = null;
+
+        try {
+          if (remoteVideo.hasPointerCapture(e.pointerId)) {
+            remoteVideo.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
+
+        const endNorm = clientToNormalized(e.clientX, e.clientY, true);
+        if (!endNorm) return;
+
+        const duration = Math.round(performance.now() - state.startTime);
+        const distancePx = Math.hypot(
+          e.clientX - state.startClientX,
+          e.clientY - state.startClientY
+        );
+
+        if (distancePx < 10) {
+          if (duration < 250) {
+            // Fast Tap
+            sendControlCommand({
+              type: 'tap',
+              x: state.startNorm.x,
+              y: state.startNorm.y
+            });
+            spawnRipple(e.clientX, e.clientY, '#38bdf8');
+          } else {
+            // Long Press (>= 250ms without movement)
+            const pressDuration = Math.min(Math.max(duration, 600), 2000);
+            sendControlCommand({
+              type: 'long_press',
+              x: state.startNorm.x,
+              y: state.startNorm.y,
+              duration: pressDuration
+            });
+            spawnRipple(e.clientX, e.clientY, '#f59e0b', 34);
+          }
+        } else {
+          // Swipe / Scroll gesture (minimum 300ms for universal Android OEM smoothness)
+          const swipeDuration = Math.min(Math.max(duration, 300), 1500);
+          sendControlCommand({
+            type: 'swipe',
+            x1: state.startNorm.x,
+            y1: state.startNorm.y,
+            x2: endNorm.x,
+            y2: endNorm.y,
+            duration: swipeDuration
+          });
+          spawnSwipeTrail(state.startClientX, state.startClientY, e.clientX, e.clientY);
+        }
+      }
+
+      remoteVideo.addEventListener('pointerup', finalizePointerGesture);
+      remoteVideo.addEventListener('pointercancel', () => {
+        pointerState = null;
+        clearCanvasIfIdle();
+      });
+
+      // Mouse Wheel -> Vertical Swipe Translation
+      remoteVideo.addEventListener('wheel', (e) => {
+        if (!controlChannel || controlChannel.readyState !== 'open') return;
+        const norm = clientToNormalized(e.clientX, e.clientY, false);
+        if (!norm) return;
+
+        e.preventDefault();
+        const now = performance.now();
+        if (now - lastWheelSentAt < 260) return; // Smooth pacing for 320ms Android swipe gestures
+        lastWheelSentAt = now;
+
+        const scrollDown = e.deltaY > 0;
+        const centerY = Math.min(Math.max(norm.y, 0.25), 0.75);
+        const span = 0.18;
+
+        // Scrolling down on desktop = finger drags UP on phone screen
+        const y1 = scrollDown ? clamp01(centerY + span) : clamp01(centerY - span);
+        const y2 = scrollDown ? clamp01(centerY - span) : clamp01(centerY + span);
+
+        sendControlCommand({
+          type: 'swipe',
+          x1: norm.x,
+          y1: Number(y1.toFixed(4)),
+          x2: norm.x,
+          y2: Number(y2.toFixed(4)),
+          duration: 320
+        });
+        spawnRipple(e.clientX, e.clientY, '#22c55e', 18);
+      }, { passive: false });
+
+      // Direct Physical Keyboard Input when Screen Viewer is focused
+      viewportWrapper.addEventListener('keydown', (e) => {
+        if (!controlChannel || controlChannel.readyState !== 'open') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          sendControlCommand({ type: 'text_input', action: 'backspace' });
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendControlCommand({ type: 'text_input', action: 'enter' });
+          return;
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          sendControlCommand({ type: 'global', action: 'BACK' });
+          return;
+        }
+        if (e.key.length === 1) {
+          e.preventDefault();
+          sendControlCommand({ type: 'text_input', action: 'append', text: e.key });
+        }
+      });
+
+      // Clipboard Paste directly into the phone screen
+      viewportWrapper.addEventListener('paste', (e) => {
+        if (!controlChannel || controlChannel.readyState !== 'open') return;
+        const pasted = e.clipboardData?.getData('text');
+        if (pasted) {
+          e.preventDefault();
+          sendControlCommand({ type: 'text_input', action: 'append', text: pasted });
+          showToast('تم لصق النص وإرساله إلى الهاتف');
+        }
+      });
+
+      // ======================================================================
+      // Visual Touch/Swipe Feedback Canvas
+      // ======================================================================
+      function syncCanvasSize() {
+        const rect = viewportWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        feedbackCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+        feedbackCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+        feedbackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', syncCanvasSize);
+      syncCanvasSize();
+
+      function toCanvasCoords(clientX, clientY) {
+        const rect = viewportWrapper.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function spawnRipple(clientX, clientY, color = '#38bdf8', maxRadius = 24) {
+        const pt = toCanvasCoords(clientX, clientY);
+        visualEffects.push({
+          kind: 'ripple',
+          x: pt.x,
+          y: pt.y,
+          color,
+          maxRadius,
+          startedAt: performance.now(),
+          duration: 380
+        });
+        ensureAnimationLoop();
+      }
+
+      function spawnSwipeTrail(x1, y1, x2, y2) {
+        const p1 = toCanvasCoords(x1, y1);
+        const p2 = toCanvasCoords(x2, y2);
+        visualEffects.push({
+          kind: 'swipe',
+          x1: p1.x,
+          y1: p1.y,
+          x2: p2.x,
+          y2: p2.y,
+          startedAt: performance.now(),
+          duration: 420
+        });
+        ensureAnimationLoop();
+      }
+
+      function renderDragPreview() {
+        ensureAnimationLoop();
+      }
+
+      function ensureAnimationLoop() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(drawFeedbackFrame);
+      }
+
+      function clearCanvasIfIdle() {
+        if (!pointerState && visualEffects.length === 0) {
+          const rect = viewportWrapper.getBoundingClientRect();
+          feedbackCtx.clearRect(0, 0, rect.width, rect.height);
+        }
+      }
+
+      function drawFeedbackFrame(now) {
+        rafId = null;
+        const rect = viewportWrapper.getBoundingClientRect();
+        feedbackCtx.clearRect(0, 0, rect.width, rect.height);
+
+        // Live drag line while pointer is held down
+        if (pointerState) {
+          const dist = Math.hypot(
+            pointerState.currClientX - pointerState.startClientX,
+            pointerState.currClientY - pointerState.startClientY
+          );
+          if (dist >= 10) {
+            const p1 = toCanvasCoords(pointerState.startClientX, pointerState.startClientY);
+            const p2 = toCanvasCoords(pointerState.currClientX, pointerState.currClientY);
+            feedbackCtx.save();
+            feedbackCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+            feedbackCtx.lineWidth = 3;
+            feedbackCtx.setLineDash([6, 4]);
+            feedbackCtx.beginPath();
+            feedbackCtx.moveTo(p1.x, p1.y);
+            feedbackCtx.lineTo(p2.x, p2.y);
+            feedbackCtx.stroke();
+            feedbackCtx.fillStyle = '#38bdf8';
+            feedbackCtx.beginPath();
+            feedbackCtx.arc(p2.x, p2.y, 5, 0, Math.PI * 2);
+            feedbackCtx.fill();
+            feedbackCtx.restore();
+          }
+        }
+
+        // Animated ripples & swipe fade-outs
+        for (let i = visualEffects.length - 1; i >= 0; i--) {
+          const fx = visualEffects[i];
+          const t = (now - fx.startedAt) / fx.duration;
+          if (t >= 1) {
+            visualEffects.splice(i, 1);
+            continue;
+          }
+          const alpha = 1 - t;
+          feedbackCtx.save();
+          if (fx.kind === 'ripple') {
+            feedbackCtx.strokeStyle = fx.color;
+            feedbackCtx.globalAlpha = alpha;
+            feedbackCtx.lineWidth = 2.5;
+            feedbackCtx.beginPath();
+            feedbackCtx.arc(fx.x, fx.y, 6 + t * fx.maxRadius, 0, Math.PI * 2);
+            feedbackCtx.stroke();
+          } else if (fx.kind === 'swipe') {
+            feedbackCtx.strokeStyle = '#38bdf8';
+            feedbackCtx.globalAlpha = alpha;
+            feedbackCtx.lineWidth = 3;
+            feedbackCtx.lineCap = 'round';
+            feedbackCtx.beginPath();
+            feedbackCtx.moveTo(fx.x1, fx.y1);
+            feedbackCtx.lineTo(fx.x2, fx.y2);
+            feedbackCtx.stroke();
+          }
+          feedbackCtx.restore();
+        }
+
+        if (pointerState || visualEffects.length > 0) {
+          rafId = requestAnimationFrame(drawFeedbackFrame);
+        }
+      }
+
+      // ======================================================================
+      // UI Event Bindings
+      // ======================================================================
+      sessionIdInput.addEventListener('input', () => {
+        sessionIdInput.value = formatDigitsToId(sessionIdInput.value);
+      });
+
+      sessionIdInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') connectBtn.click();
+      });
+
+      connectBtn.addEventListener('click', () => {
+        if (sessionState === 'WAITING_CONSENT') {
+          sendSignaling({ type: 'CANCEL_REQUEST' });
+          sessionState = 'IDLE';
+          activeSessionId = null;
+          updateDeviceInfo(null, null);
+          setStatus('ready', 'متصل بالخادم — جاهز');
+          setOverlay(true, {
+            loading: false,
+            title: 'تم إلغاء طلب الاتصال',
+            desc: 'يمكنك إدخال معرّف العميل والطلب من جديد.'
+          });
+          updateControlsAvailability();
+          return;
+        }
+
+        const digits = sessionIdInput.value.replace(/\D/g, '');
+        if (digits.length !== 9) {
+          showToast('يرجى إدخال معرّف صحيح مكوّن من 9 أرقام (مثال: 123-456-789)');
+          sessionIdInput.focus();
+          return;
+        }
+
+        sendSignaling({
+          type: 'REQUEST_CONTROL',
+          sessionId: digits,
+          technicianName: techNameInput.value.trim() || 'الدعم الفني AYO'
+        });
+      });
+
+      endSessionBtn.addEventListener('click', () => {
+        if (sessionState === 'WAITING_CONSENT') {
+          sendSignaling({ type: 'CANCEL_REQUEST' });
+        } else {
+          sendSignaling({ type: 'SESSION_ENDED_BY_TECH', reason: 'SESSION_ENDED_BY_TECH' });
+        }
+        teardownWebRtc();
+        sessionState = 'IDLE';
+        activeSessionId = null;
+        updateDeviceInfo(null, null);
+        setStatus('ready', 'تم إنهاء الجلسة — جاهز');
+        setOverlay(true, {
+          loading: false,
+          title: 'تم إنهاء الجلسة بنجاح',
+          desc: 'يمكنك بدء جلسة دعم جديدة في أي وقت عبر إدخال معرّف عميل آخر.'
+        });
+        appendLog('Session ended by technician.', 'info');
+        updateControlsAvailability();
+      });
+
+      globalButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.global;
+          if (sendControlCommand({ type: 'global', action })) {
+            appendLog(`Sent global action: ${action}`, 'info');
+          }
+        });
+      });
+
+      sendTextBtn.addEventListener('click', () => {
+        const text = quickTextInput.value;
+        if (!text) return;
+        if (sendControlCommand({ type: 'text_input', action: 'append', text })) {
+          quickTextInput.value = '';
+          appendLog(`Injected text (${text.length} chars).`, 'info');
+        }
+      });
+
+      quickTextInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          sendTextBtn.click();
+        }
+      });
+
+      sendBackspaceBtn.addEventListener('click', () => {
+        sendControlCommand({ type: 'text_input', action: 'backspace' });
+      });
+
+      sendEnterBtn.addEventListener('click', () => {
+        sendControlCommand({ type: 'text_input', action: 'enter' });
+      });
+
+      fullscreenBtn.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await viewportWrapper.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          appendLog(`Fullscreen error: ${err.message}`, 'warn');
+        }
+      });
+
+      clearLogBtn.addEventListener('click', () => {
+        logBox.innerHTML = '';
+      });
+
+      // ======================================================================
+      // Bootstrap
+      // ======================================================================
+      updateControlsAvailability();
+      fetchServerIceConfig().finally(() => {
+        connectWebSocket();
+      });
+    })();
+  </script>
+</body>
+</html>

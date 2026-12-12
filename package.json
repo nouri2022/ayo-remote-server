@@ -1,0 +1,17 @@
+{
+  "name": "ayo-remote-signaling-server",
+  "version": "1.0.0",
+  "description": "AYO Remote - Production WebRTC Signaling Server & Technician Web Dashboard",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
